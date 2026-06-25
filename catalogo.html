@@ -1,0 +1,185 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>CalzaYa | Del catálogo, a tus pies</title>
+  <meta name="description" content="Explora el catálogo de calzado CalzaYa, elige tu talla y haz tu pedido por WhatsApp.">
+
+  <link rel="canonical" href="https://calzaya.net.pe/catalogo.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalzaYa">
+  <meta property="og:title" content="CalzaYa">
+  <meta property="og:description" content="Del catálogo, a tus pies. Explora ofertas, elige tu talla y haz tu pedido por WhatsApp.">
+  <meta property="og:image" content="https://calzaya.net.pe/data/bata/page-images/damas-p001.jpg">
+  <meta property="og:url" content="https://calzaya.net.pe/catalogo.html">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CalzaYa">
+  <meta name="twitter:description" content="Del catálogo, a tus pies. Explora ofertas, elige tu talla y haz tu pedido por WhatsApp.">
+  <meta name="twitter:image" content="https://calzaya.net.pe/data/bata/page-images/damas-p001.jpg">
+
+  <link rel="stylesheet" href="src/catalogo.css?v=20260617-0915">
+</head>
+  <body>
+    <header class="shop-header">
+      <button class="header-icon-button header-filter-button" id="openFilters" type="button" aria-label="Abrir filtros">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M7 12h10M10 18h4"></path>
+        </svg>
+      </button>
+      <a class="brand" href="/catalogo.html" aria-label="Inicio catálogo">
+        <img class="brand-logo" id="brandLogo" alt="" hidden>
+        <span class="brand-mark" id="brandMark">C</span>
+        <span>
+          <strong id="brandName">CalzaYa</strong>
+          <small id="brandTagline">Del catálogo, a tus pies.</small>
+        </span>
+      </a>
+    </header>
+
+    <div class="promo-marquee" id="promoMarquee" hidden>
+      <div class="promo-marquee__track" id="promoMarqueeTrack"></div>
+    </div>
+
+    <main>
+      <section class="offer-slider" id="offerSlider" hidden>
+        <div class="offer-slider__track" id="offerSliderTrack"></div>
+        <button class="offer-slider__arrow offer-slider__arrow--prev" id="offerPrev" type="button" aria-label="Oferta anterior">‹</button>
+        <button class="offer-slider__arrow offer-slider__arrow--next" id="offerNext" type="button" aria-label="Oferta siguiente">›</button>
+        <div class="offer-slider__dots" id="offerDots" aria-label="Ofertas"></div>
+      </section>
+
+      <section class="points-banner" aria-label="CalzaPuntos">
+        <div>
+          <span>CalzaPuntos</span>
+          <strong>Compra, acumula y ahorra</strong>
+          <p>Por cada S/ 100 acumulados en productos, ganas 5 puntos para tus próximos pedidos.</p>
+        </div>
+        <small>5 puntos = S/ 5</small>
+      </section>
+
+      <section class="filters" aria-label="Filtros del catálogo">
+        <div class="search-box">
+          <label class="sr-only" for="searchInput">Buscar</label>
+          <input id="searchInput" type="search" placeholder="Busca por código, modelo o color">
+        </div>
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categorias"></div>
+      </section>
+
+      <section class="catalog-shell">
+        <div class="filter-backdrop" id="filterBackdrop"></div>
+        <aside class="side-filters" id="sideFilters">
+          <div class="filter-head">
+            <h2>Filtros</h2>
+            <button id="closeFilters" type="button" aria-label="Cerrar filtros">×</button>
+          </div>
+          <label for="sortSelectMobile">Ordenar</label>
+          <select id="sortSelectMobile" aria-label="Ordenar productos">
+            <option value="featured">Orden sugerido</option>
+            <option value="price-asc">Precio menor a mayor</option>
+            <option value="price-desc">Precio mayor a menor</option>
+            <option value="name">Nombre A-Z</option>
+          </select>
+          <label for="sizeSelect">Talla</label>
+          <select id="sizeSelect">
+            <option value="">Todas</option>
+          </select>
+          <label class="check-filter">
+            <input id="leatherOnly" type="checkbox">
+            <span>Cuero premium</span>
+          </label>
+          <label for="maxPrice">Precio máximo</label>
+          <input id="maxPrice" type="number" min="0" step="10" placeholder="Ej. 150">
+          <button id="clearFilters" type="button">Limpiar filtros</button>
+        </aside>
+
+        <section class="products-area" aria-live="polite">
+          <div class="results-line" hidden>
+            <span id="resultCount">0 productos</span>
+            <span id="activeCategory">Todas las categorías</span>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <button class="floating-cart-button" id="openCart" type="button" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6h15l-2 8H8L6 3H3"></path>
+        <circle cx="9" cy="20" r="1.5"></circle>
+        <circle cx="18" cy="20" r="1.5"></circle>
+      </svg>
+      <strong id="cartCount">0</strong>
+    </button>
+
+    <dialog class="product-dialog" id="productDialog">
+      <button class="icon-close" id="closeProduct" type="button" aria-label="Cerrar">×</button>
+      <div class="dialog-grid">
+        <div class="zoom-stage">
+          <div class="zoom-viewport">
+            <img id="dialogImage" alt="">
+          </div>
+        </div>
+        <div>
+          <span class="dialog-code" id="dialogCode"></span>
+          <h2 id="dialogName"></h2>
+          <p id="dialogMeta"></p>
+          <p class="dialog-description" id="dialogDescription"></p>
+          <strong class="dialog-price" id="dialogPrice"></strong>
+          <div class="option-group">
+            <div class="option-head">
+              <span>Talla</span>
+              <small>Selecciona una opción</small>
+            </div>
+            <div class="size-options" id="dialogSizeOptions"></div>
+          </div>
+          <div class="option-group">
+            <div class="option-head">
+              <span>Cantidad</span>
+            </div>
+            <div class="qty-stepper" role="group" aria-label="Cantidad">
+              <button id="qtyMinus" type="button" aria-label="Disminuir cantidad">−</button>
+              <span id="dialogQty">1</span>
+              <button id="qtyPlus" type="button" aria-label="Aumentar cantidad">+</button>
+            </div>
+          </div>
+          <button class="primary-action" id="addToCart" type="button">Agregar al carrito</button>
+        </div>
+      </div>
+    </dialog>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-panel">
+        <div class="cart-head">
+          <div>
+            <strong>Tu pedido</strong>
+            <span id="cartItemsCount">0 productos</span>
+          </div>
+          <button class="icon-close" id="closeCart" type="button" aria-label="Cerrar carrito">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary">
+          <div>
+            <span>Total cliente</span>
+            <strong id="cartTotal">S/ 0.00</strong>
+          </div>
+          <div hidden>
+            <span>Ganancia estimada privada</span>
+            <strong id="cartProfit">S/ 0.00</strong>
+          </div>
+          <p class="cart-points" id="cartPointsNotice"></p>
+          <button class="primary-action" id="sendWhatsApp" type="button">Pedir por WhatsApp</button>
+        </div>
+      </div>
+    </aside>
+
+    <script src="src/config.js?v=20260624-frontend"></script>
+    <script src="src/catalogo.js?v=20260624-frontend"></script>
+  </body>
+</html>
+
+
+

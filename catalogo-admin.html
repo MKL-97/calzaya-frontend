@@ -1,0 +1,451 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin CalzaYa</title>
+    <link rel="stylesheet" href="src/catalogo-admin.css?v=20260617-0915">
+  </head>
+  <body class="admin-locked">
+    <section class="admin-login" id="adminLogin" aria-label="Acceso al panel">
+      <form class="login-card" id="adminLoginForm">
+        <img src="data/bata/uploads/calzaya-logo.png" alt="CalzaYa">
+        <h1>Panel privado</h1>
+        <p>Ingresa tus credenciales para administrar el catalogo.</p>
+        <label>
+          Usuario
+          <input id="adminUser" autocomplete="username" required>
+        </label>
+        <label>
+          Contrasena
+          <input id="adminPassword" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary" type="submit">Ingresar</button>
+        <p class="login-error" id="adminLoginError" role="alert"></p>
+      </form>
+    </section>
+
+    <header class="admin-header">
+      <div>
+        <p>Panel privado</p>
+        <h1>Admin CalzaYa</h1>
+      </div>
+      <div class="admin-header__actions">
+        <a href="/catalogo.html">Ver catalogo</a>
+        <button id="logoutAdmin" type="button">Cerrar sesion</button>
+      </div>
+    </header>
+
+    <main class="admin-layout">
+      <aside class="admin-nav" aria-label="Paneles de administracion">
+        <button class="collapse-nav" id="collapseAdminNav" type="button">Contraer panel</button>
+        <div class="admin-nav__items">
+          <button class="is-active" type="button" data-admin-tab="appearance">Apariencia</button>
+          <button type="button" data-admin-tab="promotions">Promociones</button>
+          <button type="button" data-admin-tab="products">Productos</button>
+        </div>
+      </aside>
+
+      <section class="admin-main">
+        <section class="admin-tab is-active" id="tab-appearance">
+          <div class="section-head">
+            <div>
+              <p>Apariencia</p>
+              <h2>Personaliza la tienda</h2>
+            </div>
+            <button id="saveAppearance" class="primary" type="button">Guardar apariencia</button>
+          </div>
+
+          <input id="logoImageInput" type="file" accept="image/*" hidden>
+          <input id="previewImageInput" type="file" accept="image/*" hidden>
+          <input id="cardBackgroundInput" type="file" accept="image/*" hidden>
+
+          <div class="settings-grid">
+            <section class="settings-card">
+              <div class="settings-card__head">
+                <h3>Identidad</h3>
+                <p>Logo, nombre y presentacion de marca.</p>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Nombre
+                  <input id="settingBrandName">
+                </label>
+                <label>
+                  Slogan
+                  <input id="settingTagline">
+                </label>
+                <label class="wide">
+                  Logo URL
+                  <input id="settingLogoUrl" placeholder="src/logo.png o https://...">
+                </label>
+                <label>
+                  Mostrar marca
+                  <select id="settingBrandDisplayMode">
+                    <option value="logo_name">Logo + nombre</option>
+                    <option value="name_only">Solo nombre</option>
+                    <option value="logo_only">Solo logo</option>
+                  </select>
+                </label>
+                <label class="switch setting-switch">
+                  <input id="settingDescriptionsEnabled" type="checkbox">
+                  <span>Mostrar descripcion en productos</span>
+                </label>
+              </div>
+              <div class="inline-actions">
+                <button id="uploadLogo" type="button">Subir logo</button>
+              </div>
+            </section>
+
+            <section class="settings-card">
+              <div class="settings-card__head">
+                <h3>Compartir y pedidos</h3>
+                <p>Datos usados para WhatsApp, dominio y vista previa.</p>
+              </div>
+              <div class="form-grid">
+                <label>
+                  WhatsApp de pedidos
+                  <input id="settingWhatsappNumber" placeholder="51946390325">
+                </label>
+                <label>
+                  URL publica del catalogo
+                  <input id="settingPublicCatalogUrl" placeholder="https://tu-dominio.com/catalogo.html">
+                </label>
+                <label class="wide">
+                  Imagen de vista previa
+                  <input id="settingPreviewImageUrl" placeholder="data/bata/uploads/preview.jpg">
+                </label>
+              </div>
+              <div class="inline-actions">
+                <button id="uploadPreviewImage" type="button">Subir imagen preview</button>
+              </div>
+            </section>
+
+            <section class="settings-card settings-card--wide">
+              <div class="settings-card__head">
+                <h3>Colores y tipografia</h3>
+                <p>Ajustes generales del catalogo y sus controles.</p>
+              </div>
+              <div class="color-grid">
+                <label>
+                  Color principal
+                  <input id="settingPrimaryColor" type="color">
+                </label>
+                <label>
+                  Color secundario
+                  <input id="settingAccentColor" type="color">
+                </label>
+                <label>
+                  Fondo general
+                  <input id="settingPageBackgroundColor" type="color">
+                </label>
+                <label>
+                  Fondo header
+                  <input id="settingHeaderBackgroundColor" type="color">
+                </label>
+                <label>
+                  Fondo tarjetas
+                  <input id="settingProductCardBackgroundColor" type="color">
+                </label>
+                <label>
+                  Precios
+                  <input id="settingPriceColor" type="color">
+                </label>
+                <label>
+                  Botones principales
+                  <input id="settingPrimaryButtonColor" type="color">
+                </label>
+                <label>
+                  Texto de botones
+                  <input id="settingPrimaryButtonTextColor" type="color">
+                </label>
+                <label>
+                  Textos
+                  <input id="settingTextColor" type="color">
+                </label>
+                <label>
+                  Fuente nombres de producto
+                  <select id="settingProductNameFont">
+                    <option value="elegant">Elegante moderna</option>
+                    <option value="modern">Moderna limpia</option>
+                    <option value="classic">Clasica</option>
+                    <option value="editorial">Editorial premium</option>
+                    <option value="rounded">Redondeada amable</option>
+                    <option value="condensed">Compacta</option>
+                  </select>
+                </label>
+                <label>
+                  Fuente codigos de producto
+                  <select id="settingProductCodeFont">
+                    <option value="elegant">Elegante moderna</option>
+                    <option value="modern">Moderna limpia</option>
+                    <option value="classic">Clasica</option>
+                    <option value="editorial">Editorial premium</option>
+                    <option value="rounded">Redondeada amable</option>
+                    <option value="condensed">Compacta</option>
+                  </select>
+                </label>
+                <label>
+                  Fuente precios de producto
+                  <select id="settingProductPriceFont">
+                    <option value="elegant">Elegante moderna</option>
+                    <option value="modern">Moderna limpia</option>
+                    <option value="classic">Clasica</option>
+                    <option value="editorial">Editorial premium</option>
+                    <option value="rounded">Redondeada amable</option>
+                    <option value="condensed">Compacta</option>
+                  </select>
+                </label>
+                <label>
+                  Etiquetas
+                  <input id="settingPromoTagColor" type="color">
+                </label>
+                <label>
+                  Texto etiquetas
+                  <input id="settingPromoTagTextColor" type="color">
+                </label>
+                <label>
+                  Fondo marquesina
+                  <input id="settingMarqueeBackgroundColor" type="color">
+                </label>
+                <label>
+                  Texto marquesina
+                  <input id="settingMarqueeTextColor" type="color">
+                </label>
+                <label>
+                  Fondo filtros
+                  <input id="settingFilterBackgroundColor" type="color">
+                </label>
+                <label>
+                  Agregar al carrito
+                  <input id="settingAddToCartButtonColor" type="color">
+                </label>
+                <label>
+                  Enviar por WhatsApp
+                  <input id="settingWhatsappButtonColor" type="color">
+                </label>
+                <label>
+                  Indicadores carrusel
+                  <input id="settingCarouselIndicatorColor" type="color">
+                </label>
+              </div>
+            </section>
+
+            <section class="settings-card settings-card--wide">
+              <div class="settings-card__head">
+                <h3>Fondos de tarjetas</h3>
+                <p>Colores e imagenes independientes por tipo de tarjeta.</p>
+              </div>
+              <div class="color-grid color-grid--cards">
+                <label>
+                  Fondo tarjeta normal
+                  <input id="settingNormalCardBackgroundColor" type="color">
+                </label>
+                <label>
+                  Fondo tarjeta variante
+                  <input id="settingVariantCardBackgroundColor" type="color">
+                </label>
+                <label>
+                  Fondo tarjeta agrupada
+                  <input id="settingPageGroupCardBackgroundColor" type="color">
+                </label>
+                <label>
+                  Fondo cuero premium
+                  <input id="settingLeatherCardBackgroundColor" type="color">
+                </label>
+              </div>
+              <div class="background-grid">
+                <label>
+                  Imagen tarjeta normal
+                  <input id="settingNormalCardBackgroundImage" placeholder="data/bata/uploads/fondo.jpg">
+                  <button type="button" data-upload-card-bg="settingNormalCardBackgroundImage">Subir imagen</button>
+                </label>
+                <label>
+                  Imagen tarjeta variante
+                  <input id="settingVariantCardBackgroundImage" placeholder="data/bata/uploads/fondo.jpg">
+                  <button type="button" data-upload-card-bg="settingVariantCardBackgroundImage">Subir imagen</button>
+                </label>
+                <label>
+                  Imagen tarjeta agrupada
+                  <input id="settingPageGroupCardBackgroundImage" placeholder="data/bata/uploads/fondo.jpg">
+                  <button type="button" data-upload-card-bg="settingPageGroupCardBackgroundImage">Subir imagen</button>
+                </label>
+                <label>
+                  Imagen cuero premium
+                  <input id="settingLeatherCardBackgroundImage" placeholder="data/bata/uploads/fondo.jpg">
+                  <button type="button" data-upload-card-bg="settingLeatherCardBackgroundImage">Subir imagen</button>
+                </label>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-tab" id="tab-promotions">
+          <div class="section-head">
+            <div>
+              <p>Promociones</p>
+              <h2>Mensajes y banners</h2>
+            </div>
+            <button id="saveSettings" class="primary" type="button">Guardar promociones</button>
+          </div>
+
+          <div class="settings-grid">
+            <section class="settings-card">
+              <div class="settings-card__head">
+                <h3>Marquesina</h3>
+                <p>Texto en movimiento debajo del encabezado.</p>
+              </div>
+              <label class="switch setting-switch">
+                <input id="settingMarqueeEnabled" type="checkbox">
+                <span>Activar marquesina</span>
+              </label>
+              <label>
+                Textos de marquesina
+                <textarea id="settingMarqueeItems" rows="5"></textarea>
+              </label>
+            </section>
+
+            <section class="settings-card">
+              <div class="settings-card__head">
+                <h3>Carrusel de ofertas</h3>
+                <p>Imagenes principales para promociones y campaÃ±as.</p>
+              </div>
+              <label class="switch setting-switch">
+                <input id="settingOffersEnabled" type="checkbox">
+                <span>Activar carrusel de ofertas</span>
+              </label>
+              <label>
+                Velocidad carrusel (segundos)
+                <input id="settingOfferSpeed" type="number" min="2" step="1">
+              </label>
+              <p class="help-text">Tamano recomendado: escritorio 1600x600 px. Celular 900x600 px. Si subes una sola imagen, usa composicion centrada para que se recorte bien.</p>
+            </section>
+          </div>
+
+          <section class="settings-card settings-card--wide">
+            <div class="offer-editor__head">
+              <strong>Imagenes del carrusel</strong>
+              <button id="addOfferSlide" type="button">Agregar imagen</button>
+            </div>
+            <input id="offerImageInput" type="file" accept="image/*" hidden>
+            <div id="offerSlidesList" class="offer-slides-list"></div>
+          </section>
+        </section>
+
+        <section class="admin-tab" id="tab-products">
+          <div class="section-head">
+            <div>
+              <p>Productos</p>
+              <h2>Inventario del catalogo</h2>
+            </div>
+          </div>
+
+          <div class="products-admin-grid">
+            <section class="product-list">
+              <div class="list-tools">
+                <input id="searchAdmin" type="search" placeholder="Buscar producto o codigo">
+                <div class="list-tools__row">
+                  <select id="categoryFilter" aria-label="Filtrar por categoria">
+                    <option value="">Todas</option>
+                    <option value="damas">Damas</option>
+                    <option value="caballeros">Caballeros</option>
+                    <option value="summer">Summer</option>
+                  </select>
+                  <button id="newProduct" type="button">Nuevo</button>
+                </div>
+              </div>
+              <div id="adminProducts" class="admin-products"></div>
+            </section>
+
+            <section class="editor">
+              <form id="productForm">
+                <input id="productId" type="hidden">
+                <div class="editor-head">
+                  <div>
+                    <span id="editorMode">Editando</span>
+                    <h2 id="editorTitle">Selecciona un producto</h2>
+                  </div>
+                  <label class="switch">
+                    <input id="hidden" type="checkbox">
+                    <span>Oculto</span>
+                  </label>
+                </div>
+
+                <div class="form-grid">
+                  <label>
+                    Nombre
+                    <input id="name" required>
+                  </label>
+                  <label>
+                    Codigo
+                    <input id="code" required>
+                  </label>
+                  <label>
+                    Categoria
+                    <select id="category">
+                      <option value="damas">Damas</option>
+                      <option value="caballeros">Caballeros</option>
+                      <option value="summer">Summer</option>
+                    </select>
+                  </label>
+                  <label>
+                    Subcategoria
+                    <input id="subcategory">
+                  </label>
+                  <label>
+                    Precio boleta
+                    <input id="price_boleta" type="number" min="0" step="0.01">
+                  </label>
+                  <label>
+                    Precio antes
+                    <input id="price_before" type="number" min="0" step="0.01">
+                  </label>
+                  <label>
+                    Margen
+                    <input id="margin_rate" type="number" min="0" max="1" step="0.01">
+                  </label>
+                  <label>
+                    Tallas
+                    <input id="sizes" placeholder="35, 36, 37">
+                  </label>
+                  <label>
+                    Etiquetas material
+                    <input id="material_tags" placeholder="cuero">
+                  </label>
+                  <label>
+                    Promos
+                    <input id="promo_tags" placeholder="imbatible, new_in, best_seller">
+                  </label>
+                  <label class="wide">
+                    Imagen URL
+                    <input id="image_url">
+                  </label>
+                  <label class="wide">
+                    Especificaciones
+                    <textarea id="specs" rows="4"></textarea>
+                  </label>
+                  <label class="wide">
+                    Descripcion corta
+                    <textarea id="description" rows="4" placeholder="Ej. Zapato de cuero con horma exacta, ideal para uso diario."></textarea>
+                  </label>
+                </div>
+
+                <div class="actions">
+                  <button class="primary" type="submit">Guardar</button>
+                  <button id="deleteProduct" class="danger" type="button">Eliminar</button>
+                </div>
+                <p id="statusText" class="status"></p>
+              </form>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="src/config.js?v=20260624-frontend"></script>
+    <script src="src/catalogo-admin.js?v=20260624-frontend"></script>
+  </body>
+</html>
+
+
+
