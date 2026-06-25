@@ -1,0 +1,71 @@
+{
+  "brandName": "CalzaYa",
+  "tagline": "Del catálogo, a tus pies.",
+  "logoUrl": "data/bata/uploads/1781645893620-calzaya-logo-300-x-150-px-2.jpg",
+  "whatsappNumber": "51938458690",
+  "publicCatalogUrl": "",
+  "previewImageUrl": "data/bata/page-images/damas-p001.jpg",
+  "brandDisplayMode": "logo_name",
+  "productDescriptions": {
+    "enabled": false
+  },
+  "theme": {
+    "primaryColor": "#40a3ff",
+    "accentColor": "#2366af",
+    "pageBackgroundColor": "#d1edff",
+    "headerBackgroundColor": "#ffffff",
+    "productCardBackgroundColor": "#fffde5",
+    "priceColor": "#000000",
+    "primaryButtonColor": "#40a3ff",
+    "primaryButtonTextColor": "#ffffff",
+    "textColor": "#1b1a18",
+    "promoTagColor": "#f2ebe3",
+    "promoTagTextColor": "#706861",
+    "marqueeBackgroundColor": "#3697f2",
+    "marqueeTextColor": "#ffffff",
+    "filterBackgroundColor": "#ffffff",
+    "addToCartButtonColor": "#40a3ff",
+    "whatsappButtonColor": "#128c7e",
+    "carouselIndicatorColor": "#ffffff",
+    "normalCardBackgroundColor": "#ffffff",
+    "normalCardBackgroundImage": "",
+    "variantCardBackgroundColor": "#fff5f5",
+    "variantCardBackgroundImage": "",
+    "pageGroupCardBackgroundColor": "#fff8e8",
+    "pageGroupCardBackgroundImage": "",
+    "leatherCardBackgroundColor": "#f1d58a",
+    "leatherCardBackgroundImage": "",
+    "productNameFont": "rounded",
+    "productCodeFont": "rounded",
+    "productPriceFont": "elegant"
+  },
+  "marquee": {
+    "enabled": true,
+    "items": [
+      "Tus compras te premian con CalzaPuntos",
+      "Pedidos directos por WhatsApp"
+    ]
+  },
+  "offers": {
+    "enabled": true,
+    "speedSeconds": 5,
+    "slides": [
+      {
+        "imageUrl": "data/bata/uploads/1781701529569-ajuste-de-tama-o-1480x600-1.jpg",
+        "eyebrow": "",
+        "title": "",
+        "subtitle": "",
+        "buttonText": "",
+        "targetCategory": ""
+      },
+      {
+        "imageUrl": "data/bata/uploads/1781900181077-feliz-d-a-pap.jpg",
+        "eyebrow": "",
+        "title": "",
+        "subtitle": "",
+        "buttonText": "",
+        "targetCategory": ""
+      }
+    ]
+  }
+}

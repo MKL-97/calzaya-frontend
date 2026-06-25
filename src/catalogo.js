@@ -118,8 +118,8 @@ init();
 
 async function init() {
   await loadSettings();
-  const response = await fetch(apiUrl("/api/bata/products"));
-  const normalizedProducts = (await response.json()).filter((product) => !product.hidden).map(normalizeProduct);
+  const products = await loadProducts();
+  const normalizedProducts = products.filter((product) => !product.hidden).map(normalizeProduct);
   state.products = removeDenseCatalogPages(normalizedProducts);
   state.filtered = state.products;
   if (els.totalProducts) els.totalProducts.textContent = state.products.length;
@@ -129,14 +129,29 @@ async function init() {
   applyFilters();
 }
 
+async function loadProducts() {
+  return fetchJsonWithFallback(apiUrl("/api/bata/products"), "data/bata/products_public.json");
+}
+
 async function loadSettings() {
   try {
-    const response = await fetch(apiUrl("/api/bata/settings"));
-    state.settings = await response.json();
+    state.settings = await fetchJsonWithFallback(apiUrl("/api/bata/settings"), "data/bata/store_settings.json");
   } catch {
     state.settings = null;
   }
   applySettings();
+}
+
+async function fetchJsonWithFallback(primaryUrl, fallbackUrl) {
+  try {
+    const response = await fetch(primaryUrl);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  } catch (error) {
+    const fallbackResponse = await fetch(fallbackUrl);
+    if (!fallbackResponse.ok) throw error;
+    return fallbackResponse.json();
+  }
 }
 
 function applySettings() {
@@ -1095,4 +1110,5 @@ function escapeHtml(value) {
 function escapeAttr(value) {
   return escapeHtml(value);
 }
+
 
